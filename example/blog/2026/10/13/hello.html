@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hello — demo post</title>
+  <link rel="stylesheet" href="/openheart.css">
+</head>
+<body>
+  <h1>Hello</h1>
+  <p>A demo post, so you can try the heart button: <code>wrangler pages dev example</code>.</p>
+
+  <!-- data-openheart is the endpoint for this page's path. The path must match
+       PATH_PATTERN in functions/openheart/[[path]].js. -->
+  <button type="button" class="openheart" data-openheart="/openheart/blog/2026/10/13/hello.html" hidden>
+    <span aria-hidden="true">❤️</span><span data-openheart-count></span><span class="openheart-label" data-openheart-label>Send a heart</span>
+  </button>
+
+  <script src="/openheart.js"></script>
+</body>
+</html>

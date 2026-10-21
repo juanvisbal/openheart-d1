@@ -1,0 +1,12 @@
+{
+  "name": "openheart-d1",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "An Open Heart emoji-reaction endpoint for Cloudflare Pages Functions, backed by D1.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node test/run.mjs",
+    "dev": "cp client/openheart.js client/openheart.css example/ && wrangler pages dev example"
+  }
+}

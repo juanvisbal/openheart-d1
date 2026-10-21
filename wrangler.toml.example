@@ -1,0 +1,10 @@
+# Copy to wrangler.toml for local `wrangler pages dev`, or set the same values in
+# the Cloudflare dashboard (Pages project -> Settings -> Bindings) and skip this file.
+name = "openheart-d1"
+pages_build_output_dir = "example"
+compatibility_date = "2026-10-01"
+
+[[d1_databases]]
+binding = "HEARTS"
+database_name = "openheart-d1"
+database_id = "<your-database-uuid>"

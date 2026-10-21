@@ -1,0 +1,45 @@
+/* Heart button. Works without the CSS variables below (fallbacks are visible
+   defaults); redefine them to match your site. */
+.openheart {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding: 0 0.8rem;
+  font: inherit;
+  border: 1px solid var(--border-strong, #bbb);
+  border-radius: 999px;
+  background: var(--surface, transparent);
+  color: var(--text, inherit);
+  cursor: pointer;
+}
+
+/* No count yet: a circle, not a pill. */
+.openheart:has([data-openheart-count]:empty) {
+  width: 2.5rem;
+  padding: 0;
+}
+
+/* Otherwise the empty count still takes a flex gap and pushes the heart off-centre. */
+.openheart [data-openheart-count]:empty {
+  display: none;
+}
+
+.openheart:hover {
+  background: var(--surface-hover, rgba(128, 128, 128, 0.1));
+}
+
+.openheart[aria-pressed="true"] {
+  border-color: var(--text-subtle, #888);
+}
+
+.openheart-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
