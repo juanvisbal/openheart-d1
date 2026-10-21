@@ -6,3 +6,4 @@ node_modules/
 # copied into example/ by `npm run dev`
 example/openheart.js
 example/openheart.css
+wrangler.toml

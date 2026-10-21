@@ -15,7 +15,8 @@ function file plus three SQLite tables.
   per-browser id with the heart, and `DELETE` with that id takes it back. Only a hash of
   the id is stored.
 - A page's `POST` is checked against the real static site, so hearts can't be invented
-  for pages that don't exist.
+  for pages that don't exist. This relies on your host answering 404 for missing pages
+  (see the caveat under [Notes and limits](#notes-and-limits)).
 
 This started as the hearts feature of <https://juanvisbal.com> and was extracted so it
 can be reused. It is not the reference implementation of Open Heart and has no
@@ -111,6 +112,13 @@ limit, the per-browser duplicate, unhearting, and the refusal paths. Node 22.5+.
   page that shows hearts. If that ever matters, cache the `GET` at the edge.
 - No moderation of reaction counts beyond the daily limit: someone with many addresses
   can still inflate a counter.
+- **The existence check needs 404s.** Pages answers `308` for an existing `.html` page
+  and `404` for a missing one, which is what the check keys off (anything `>= 400` is
+  refused). A host that answers `200` for every path — a single-page-app fallback, or a
+  catch-all rule — makes every path heartable. Nothing here can detect that; the
+  function only sees the status. The demo ships an `example/404.html` for exactly this
+  reason: without one, `wrangler pages dev` serves `200` for missing paths, unlike
+  production.
 
 ## Licence
 

@@ -67,11 +67,12 @@ export async function onRequest({ request, env, params }) {
     const { emoji, visitorId } = parseMessage(await request.text());
     if (!emoji) return json({ error: "unsupported emoji" }, 400);
 
-    // Only real pages: ask the static site whether the page exists. Requires the
-    // Pages ASSETS binding; without it, any path matching PATH_PATTERN is accepted.
+    // Only real pages: ask the static site whether the page exists (Pages answers
+    // 308 for an existing .html page and 404 for a missing one). Requires the Pages
+    // ASSETS binding; without it, any path matching PATH_PATTERN is accepted.
     if (env.ASSETS) {
       const page = await env.ASSETS.fetch(new URL(path, request.url), { redirect: "manual" });
-      if (page.status === 404) return json({ error: "not a heartable page" }, 404);
+      if (page.status >= 400) return json({ error: "not a heartable page" }, 404);
     }
 
     const visitor = visitorId && (await sha256(visitorId));
