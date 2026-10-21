@@ -6,6 +6,9 @@
 // Unhearting is an extension: the button sends "❤️\n<visitor id>" (the protocol lets a
 // server ignore data after the emoji) and DELETE with that id removes the heart.
 // Protocol: https://openheart.fyi
+//
+// Vendored: juanvisbal.com keeps a verbatim copy of this file (and the migrations) at
+// functions/openheart/[[path]].js. Change it here, then run `tools/sync-hearts.py` there.
 
 // Which emoji this endpoint accepts. The first one is the one DELETE decrements.
 // Must match client/openheart.js.

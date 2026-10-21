@@ -120,6 +120,11 @@ limit, the per-browser duplicate, unhearting, and the refusal paths. Node 22.5+.
   reason: without one, `wrangler pages dev` serves `200` for missing paths, unlike
   production.
 
+## Used by
+
+<https://juanvisbal.com> vendors this endpoint verbatim — this file and the migrations —
+kept in step by that repo's `tools/sync-hearts.py`. Edits belong here.
+
 ## Licence
 
 MIT — see [LICENSE](LICENSE).
